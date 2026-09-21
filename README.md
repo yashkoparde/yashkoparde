@@ -79,29 +79,43 @@ currently:
 ## 📊 GitHub Consistency & Stats
 
 <p align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=yashkoparde&hide_border=true&theme=github-dark-blue&background=0D1117&stroke=38BDF8&ring=1F6FEB&fire=38BDF8&currStreakLabel=38BDF8" width="100%"/>
+  <img
+    src="https://github-readme-streak-stats.herokuapp.com/?user=yashkoparde&hide_border=true&theme=github-dark-blue&background=0D1117&stroke=38BDF8&ring=1F6FEB&fire=38BDF8&currStreakLabel=38BDF8"
+    width="100%"
+  />
 </p>
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=yashkoparde&show_icons=true&hide_border=true&theme=github_dark_dimmed&title_color=38BDF8&icon_color=1F6FEB&rank_icon=github&count_private=true" width="49%"/>
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=yashkoparde&layout=compact&hide_border=true&theme=github_dark_dimmed&title_color=38BDF8&langs_count=10" width="49%"/>
+  <img
+    src="https://github-readme-stats.vercel.app/api?username=yashkoparde&show_icons=true&hide_border=true&theme=github_dark_dimmed&title_color=38BDF8&icon_color=1F6FEB&rank_icon=github&count_private=true"
+    width="49%"
+  />
+
+  <img
+    src="https://github-readme-stats.vercel.app/api/top-langs/?username=yashkoparde&layout=compact&hide_border=true&theme=github_dark_dimmed&title_color=38BDF8&langs_count=10"
+    width="49%"
+  />
 </p>
 
 <p align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=yashkoparde&theme=darkhub&no-frame=true&no-bg=true&margin-w=8&margin-h=8&column=7&row=1"/>
+  <img
+    src="https://github-profile-trophy.vercel.app/?username=yashkoparde&theme=darkhub&no-frame=true&no-bg=true&margin-w=8&margin-h=8&column=7&row=1"
+    width="100%"
+  />
 </p>
 
 <p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=yashkoparde&bg_color=0d1117&color=38bdf8&line=1F6FEB&point=ffffff&area=true&hide_border=true"/>
+  <img
+    src="https://github-readme-activity-graph.vercel.app/graph?username=yashkoparde&bg_color=0d1117&color=38bdf8&line=1F6FEB&point=ffffff&area=true&hide_border=true"
+    width="100%"
+  />
 </p>
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/yashkoparde/yashkoparde/output/github-contribution-grid-snake-dark.svg"/>
-</p>
+<img
+  src="https://capsule-render.vercel.app/api?type=rect&color=0d1117&height=2"
+  width="100%"
+/>
 
-<sub>The contribution snake above renders once the <a href="https://github.com/Platane/snk">Platane/snk</a> GitHub Action is set up on the <code>yashkoparde/yashkoparde</code> profile repo — it animates your commit graph instead of just showing it statically.</sub>
-
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0d1117&height=2"/>
 
 ## 💻 Tech Stack
 
