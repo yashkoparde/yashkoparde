@@ -87,26 +87,19 @@ currently:
 
 <p align="center">
   <img
-    src="https://github-readme-stats.vercel.app/api?username=yashkoparde&show_icons=true&hide_border=true&theme=github_dark_dimmed&title_color=38BDF8&icon_color=1F6FEB&rank_icon=github&count_private=true"
+    src="https://github-readme-stats-sigma-five.vercel.app/api?username=yashkoparde&show_icons=true&hide_border=true&theme=github_dark_dimmed&title_color=38BDF8&icon_color=1F6FEB&rank_icon=github&count_private=true"
     width="49%"
   />
 
   <img
-    src="https://github-readme-stats.vercel.app/api/top-langs/?username=yashkoparde&layout=compact&hide_border=true&theme=github_dark_dimmed&title_color=38BDF8&langs_count=10"
+    src="https://github-readme-stats-sigma-five.vercel.app/api/top-langs/?username=yashkoparde&layout=compact&hide_border=true&theme=github_dark_dimmed&title_color=38BDF8&langs_count=10"
     width="49%"
   />
 </p>
 
 <p align="center">
   <img
-    src="https://github-profile-trophy.vercel.app/?username=yashkoparde&theme=darkhub&no-frame=true&no-bg=true&margin-w=8&margin-h=8&column=7&row=1"
-    width="100%"
-  />
-</p>
-
-<p align="center">
-  <img
-    src="https://github-readme-activity-graph.vercel.app/graph?username=yashkoparde&bg_color=0d1117&color=38bdf8&line=1F6FEB&point=ffffff&area=true&hide_border=true"
+    src="https://streak-stats.demolab.com?user=yashkoparde&theme=github-dark-blue&background=0D1117&stroke=38BDF8&ring=1F6FEB&fire=38BDF8"
     width="100%"
   />
 </p>
