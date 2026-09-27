@@ -76,26 +76,7 @@ currently:
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0d1117&height=2"/>
 
-## 📊 GitHub Consistency & Stats
-
-<p align="center">
-  <img
-    src="https://github-readme-streak-stats.herokuapp.com/?user=yashkoparde&hide_border=true&theme=github-dark-blue&background=0D1117&stroke=38BDF8&ring=1F6FEB&fire=38BDF8&currStreakLabel=38BDF8"
-    width="100%"
-  />
-</p>
-
-<p align="center">
-  <img
-    src="https://github-readme-stats-sigma-five.vercel.app/api?username=yashkoparde&show_icons=true&hide_border=true&theme=github_dark_dimmed&title_color=38BDF8&icon_color=1F6FEB&rank_icon=github&count_private=true"
-    width="49%"
-  />
-
-  <img
-    src="https://github-readme-stats-sigma-five.vercel.app/api/top-langs/?username=yashkoparde&layout=compact&hide_border=true&theme=github_dark_dimmed&title_color=38BDF8&langs_count=10"
-    width="49%"
-  />
-</p>
+## 📊 GitHub Stats
 
 <p align="center">
   <img
@@ -103,12 +84,6 @@ currently:
     width="100%"
   />
 </p>
-
-<img
-  src="https://capsule-render.vercel.app/api?type=rect&color=0d1117&height=2"
-  width="100%"
-/>
-
 
 ## 💻 Tech Stack
 
