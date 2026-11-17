@@ -80,7 +80,7 @@ currently:
 
 <p align="center">
   <img
-    src="https://streak-stats.demolab.com?user=yashkoparde&theme=github-dark-blue&background=0D1117&stroke=38BDF8&ring=1F6FEB&fire=38BDF8"
+    src="https://streak-stats.demolab.com?user=yashkoparde&theme=github-dark-blue&hide_border=true&background=0D1117&stroke=38BDF8&ring=1F6FEB&fire=38BDF8&currStreakLabel=38BDF8"
     width="100%"
   />
 </p>
