@@ -5,35 +5,45 @@
 -->
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/yashkoparde/yashkoparde/main/assets/hero.gif" width="100%" alt="Yash Koparde — Full-Stack, AI Systems & Quantum Computing"/>
+  <img src="https://raw.githubusercontent.com/yashkoparde/yashkoparde/main/assets/hero.gif" width="100%" alt="Yash Koparde — Full-Stack, AI Systems, Quantum Computing and Web3"/>
+</div>
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/yashkoparde/yashkoparde/main/assets/ticker.gif" width="100%" alt="Live highlights ticker for Yash Koparde"/>
 </div>
 
 <p align="center">
-  <a href="https://yashkoparde.vercel.app"><img src="https://img.shields.io/badge/Portfolio-09090B?style=flat-square&logo=vercel&logoColor=white" alt="Portfolio"/></a>
-  <a href="https://www.linkedin.com/in/yashkoparde"><img src="https://img.shields.io/badge/LinkedIn-09090B?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
-  <a href="mailto:yashkoparde2022@gmail.com?subject=Role%20for%20Yash%20Koparde"><img src="https://img.shields.io/badge/Email-09090B?style=flat-square&logo=gmail&logoColor=white" alt="Email"/></a>
-  <a href="https://github.com/pulls?q=is%3Apr+author%3Ayashkoparde+is%3Amerged+-user%3Ayashkoparde"><img src="https://img.shields.io/badge/Merged%20PRs-12-18181B?style=flat-square&logo=github&logoColor=white" alt="12 Merged PRs"/></a>
-  <img src="https://komarev.com/ghpvc/?username=yashkoparde&label=Views&color=18181B&style=flat-square" alt="Profile views"/>
-  <img src="https://img.shields.io/github/followers/yashkoparde?label=Followers&color=18181B&style=flat-square" alt="Followers"/>
+  <a href="mailto:yashkoparde2022@gmail.com?subject=Role%20for%20Yash%20Koparde"><img src="https://img.shields.io/badge/Hire%20Me-09090B?style=for-the-badge&logo=minutemailer&logoColor=white" alt="Hire Me"/></a>
+  <a href="https://yashkoparde.vercel.app"><img src="https://img.shields.io/badge/Portfolio-18181B?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio"/></a>
+  <a href="https://www.linkedin.com/in/yashkoparde"><img src="https://img.shields.io/badge/LinkedIn-18181B?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
+  <a href="https://github.com/pulls?q=is%3Apr+author%3Ayashkoparde+is%3Amerged+-user%3Ayashkoparde"><img src="https://img.shields.io/badge/Merged%20PRs-12-27272A?style=for-the-badge&logo=github&logoColor=white" alt="12 Merged PRs"/></a>
+  <a href="https://evidentia-rho.vercel.app"><img src="https://img.shields.io/badge/Evidentia-18181B?style=for-the-badge&logo=polygon&logoColor=white" alt="Evidentia Live"/></a>
+  <a href="https://parakh-faraway.vercel.app"><img src="https://img.shields.io/badge/Parakh-18181B?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Parakh Live"/></a>
+  <img src="https://komarev.com/ghpvc/?username=yashkoparde&label=Views&color=27272A&style=for-the-badge" alt="Profile views"/>
+  <img src="https://img.shields.io/github/followers/yashkoparde?label=Followers&color=27272A&style=for-the-badge" alt="Followers"/>
 </p>
 
-<img src="https://raw.githubusercontent.com/yashkoparde/yashkoparde/main/assets/divider.gif" width="100%" alt=""/>
+<div align="center">
+  <img src="https://raw.githubusercontent.com/yashkoparde/yashkoparde/main/assets/highlights.gif" width="100%" alt="Key highlights: 1st Place IBM Qiskit Fall Fest 2026, VTU SIH 2026 Winner, Top 7 of 600 at IIM Bangalore, 500+ active users in production."/>
+</div>
+
+<br>
 
 <table width="100%">
 <tr>
-<td width="48%" valign="top">
+<td width="47%" valign="top">
 
-### Hey, I'm Yash
+### About Me
 
-I'm a Computer Science undergrad at **VTU Belagavi ('28)** who builds full-stack apps, backend APIs, and applied AI & quantum prototypes—and ships them to real users.
+I'm **Yash Koparde**, a Computer Science undergraduate at **Visvesvaraya Technological University (VTU, '28)** in Belagavi, India (`CGPA 8.4/10`). I like taking ideas from weekend hackathon sprints all the way into fast, dependable production software.
 
-- **Currently** — Web Dev Intern at **Axlero Innovative Solutions**, optimizing Node.js & React services (`-20%` load time) for **500+ active users**.
-- **Previously** — Led an **8-person remote dev team** for a Berlin client, shipping **5+ web projects**.
-- **On campus** — President at **INVICTUS** and Technical Lead at **GDGoC VTU** (`+40%` workshop engagement).
-- **Outside code** — **DGCA Certified Drone Pilot**.
+- **Shipping in Production** — Web Development Intern at **Axlero Innovative Solutions**, optimizing Node.js & React APIs (`-20%` load time) and building data-viz dashboards for **500+ active users**.
+- **Global Delivery** — Recruited and led an **8-member remote dev team** for a Berlin-based client, delivering **5+ production web apps**.
+- **Campus Engineering** — President at **INVICTUS Technical Club** and Technical Lead at **GDGoC VTU**, running hands-on workshops across cloud, backend, and AI (`+40%` engagement).
+- **Beyond Software** — **DGCA Certified Drone Pilot** trained in flight safety and practical UAV operations.
 
 </td>
-<td width="52%" valign="top" align="right">
+<td width="53%" valign="top" align="right">
   <img src="https://raw.githubusercontent.com/yashkoparde/yashkoparde/main/assets/terminal.gif" width="100%" alt="Animated terminal session for Yash Koparde"/>
 </td>
 </tr>
@@ -41,62 +51,91 @@ I'm a Computer Science undergrad at **VTU Belagavi ('28)** who builds full-stack
 
 <img src="https://raw.githubusercontent.com/yashkoparde/yashkoparde/main/assets/divider.gif" width="100%" alt=""/>
 
-### Things I've Built
+### Experience & Leadership
+
+| Role | Organization | Period | Key Impact |
+|:--|:--|:--|:--|
+| **Web Development Intern** | **Axlero Innovative Solutions** _(Remote)_ | Jul 2026 – Present | Optimized Node.js & React APIs (`-20%` load time); shipped reusable analytics dashboards serving **500+ active users** |
+| **Team Lead** | **International Freelance Client** _(Berlin)_ | Sep 2024 – Feb 2025 | Recruited and managed an **8-developer distributed team**, delivering **5+ web applications** |
+| **President** | **INVICTUS Technical Club** _(VTU Belagavi)_ | 2026 – Present | Leading hackathons, engineering build nights, and competitive technical events across campus |
+| **Technical Lead** | **GDGoC VTU** _(Belagavi)_ | Sep 2025 – Present | Teaching GCP, AI/ML workflows, and backend architecture; grew member engagement by **+40%** |
+| **Campus Ambassador** | **Thore Network / iNSIGHT's** | Jul 2026 – Present | Ran student workshops on AI research tooling, driving **+30%** peer adoption |
+
+<img src="https://raw.githubusercontent.com/yashkoparde/yashkoparde/main/assets/divider.gif" width="100%" alt=""/>
+
+### Architecture & Flagship Systems
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/yashkoparde/yashkoparde/main/assets/architecture.gif" width="100%" alt="End-to-end systems pipeline: Client UI to API & Real-Time to AI/ML, Quantum and Web3 Engines to Data & Cloud"/>
+</div>
+
+<br>
 
 <table width="100%">
 <tr>
 <td width="50%" valign="top">
 
-#### QUANTA
+#### QUANTA — Quantum Exam Timetabling
 `Qiskit` · `QAOA` · `QUBO` · `OR-Tools` · `Python`
 
-Hybrid quantum-classical university exam timetabling pipeline pairing CP-SAT constraint solving with QUBO/Ising QAOA subproblems and a clash-free repair stage evaluated up to **500 courses**.
+- **Problem:** University exam timetabling hits hard combinatorial clashes at scale.
+- **Build:** Hybrid quantum-classical pipeline pairing Google OR-Tools CP-SAT with QUBO/Ising formulations solved via QAOA, backed by a deterministic clash-repair pass.
+- **Outcome:** Evaluated across schedules up to **500 courses** with zero exam clashes. **1st Place — IBM Qiskit Fall Fest 2026.**
 
-**1st Place — IBM Qiskit Fall Fest 2026** · [PR #5](https://github.com/vtu-qiskit-fall-fest-2026/vtu-hc-quantify/pull/5)
+↳ [UI Console & Benchmarks (PR #5)](https://github.com/vtu-qiskit-fall-fest-2026/vtu-hc-quantify/pull/5)
 
 </td>
 <td width="50%" valign="top">
 
-#### Evidentia
-`Next.js` · `Supabase` · `Polygon` · `SHA-256`
+#### Evidentia — Blockchain Evidence Vault
+`Next.js` · `Supabase` · `Polygon` · `MetaMask` · `SHA-256`
 
-Tamper-evident digital evidence vault keeping personal data off-chain while anchoring cryptographic SHA-256 hashes on Polygon for zero-exposure verification.
+- **Problem:** Digital evidence needs tamper-proof integrity without exposing sensitive PII on-chain.
+- **Build:** Zero-exposure hybrid vault storing encrypted media off-chain in PostgreSQL/S3 while anchoring immutable SHA-256 integrity proofs on Polygon.
+- **Outcome:** Ranked **Top 7 out of 600 teams** at the **IIM Bangalore Hackathon**.
 
-**Top 7 / 600 — IIM Bangalore** · [Live](https://evidentia-rho.vercel.app)
+↳ [Live Deployment](https://evidentia-rho.vercel.app)
 
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 
-#### Parakh
+#### Parakh — AI Assessment Platform
 `Next.js` · `PostgreSQL` · `REST APIs`
 
-Multi-role examination and anti-cheating platform with auth flows, evaluation pipelines, and student/admin dashboards.
+- **Problem:** High-stakes online assessments need secure isolation, automated grading, and role-based telemetry.
+- **Build:** Full-stack evaluation platform with separate student/admin consoles, automated grading pipelines, and anti-cheating workflows.
+- **Outcome:** Selected among the **Top 100 out of 11,000+ teams** in the **Faraway Japan University Challenge**.
 
-**Top 100 / 11,000+ — Faraway Japan Challenge** · [Live](https://parakh-faraway.vercel.app)
+↳ [Live Deployment](https://parakh-faraway.vercel.app)
 
 </td>
 <td width="50%" valign="top">
 
-#### SAMPARK
+#### SAMPARK — Real-Time AI Lip Reading
 `React` · `FastAPI` · `TensorFlow` · `MediaPipe`
 
-Real-time assistive lip-reading app using facial landmarks and a `Conv1D + BiLSTM` model to turn silent lip movements into text with local, privacy-preserving inference.
+- **Problem:** Silent speech recognition for deaf and mute communication without cloud latency or privacy leaks.
+- **Build:** Local FastAPI inference pipeline extracting MediaPipe facial landmarks fed into a `Conv1D + BiLSTM` sequence model, streamed to a React UI.
+- **Outcome:** Privacy-preserving real-time text generation from silent lip movement.
 
-**Assistive AI** · Local Inference Pipeline
+↳ `Local Inference` · `Assistive AI`
 
 </td>
 </tr>
 </table>
 
 <details>
-<summary><b>More shipped work &amp; merged org pull requests (Invictus, SyncSpace, WHEYO)</b></summary>
+<summary><b>More Shipped Products &amp; Open-Source / Org Pull Requests</b></summary>
 <br>
 
-- **Invictus Club Portal** — Hardened isomorphic Supabase services, removed 60fps scroll re-render overhead, added defensive UI recovery & dynamic SEO ([PRs #1–#4](https://github.com/Invictus-Club/Invictus-Page/pulls?q=is%3Apr+author%3Ayashkoparde)).
-- **SyncSpace** — Real-time collaborative whiteboard & code editor built on React, Express, and WebSockets ([PRs #2–#12](https://github.com/Axlero-G17-26/project-1-syncspace/pulls?q=is%3Apr+author%3Ayashkoparde)).
-- **WHEYO** — Nutrition, calorie, and protein tracking web platform (`TypeScript · Next.js`).
+| Project / Repo | Contributions &amp; Impact | Proof |
+|:--|:--|:--|
+| **Invictus-Club/Invictus-Page** | Hardened isomorphic Supabase services, eliminated 60fps scroll re-render overhead, added defensive UI recovery &amp; dynamic SEO/OpenGraph | [PR #1](https://github.com/Invictus-Club/Invictus-Page/pull/1) · [PR #2](https://github.com/Invictus-Club/Invictus-Page/pull/2) · [PR #3](https://github.com/Invictus-Club/Invictus-Page/pull/3) · [PR #4](https://github.com/Invictus-Club/Invictus-Page/pull/4) |
+| **Axlero-G17-26/project-1-syncspace** | Real-time collaborative whiteboard &amp; code editor (MERN + WebSockets); dynamic host resolution, loading UX, and production deployment | [All SyncSpace PRs](https://github.com/Axlero-G17-26/project-1-syncspace/pulls?q=is%3Apr+author%3Ayashkoparde) |
+| **vtu-qiskit-fall-fest-2026/vtu-hc-quantify** | Built the QUANTA UI console, design system, interactive lab, and benchmark views | [PR #5](https://github.com/vtu-qiskit-fall-fest-2026/vtu-hc-quantify/pull/5) |
+| **WHEYO** | Nutrition, calorie, and protein tracking web platform (`TypeScript · Next.js`) | Product build |
 
 </details>
 
@@ -104,49 +143,73 @@ Real-time assistive lip-reading app using facial landmarks and a `Conv1D + BiLST
   <img src="https://raw.githubusercontent.com/yashkoparde/yashkoparde/main/assets/wave.gif" width="100%" alt=""/>
 </div>
 
-### Competitions & Experience
+### Hackathons, Awards & Certifications
 
-| Milestone | Highlight |
-|:--|:--|
-| **IBM Qiskit Fall Fest 2026** | **1st Place** — QUANTA hybrid quantum-classical timetabling |
-| **VTU Internal SIH 2026** | **1st Place (Group Leader)** — Led winning team; SIH 2025 Qualifier |
-| **IIM Bangalore Hackathon** | **Top 7 / 600 teams** — Evidentia blockchain evidence vault |
-| **Faraway Japan Challenge** | **Top 100 / 11,000+ teams** — Parakh assessment platform |
-| **Sleepless Saga 3.0 (IIT Dharwad)** | **2nd Runner-up** — 24-hour rapid prototype sprint |
-| **Haritha Urjaneyam 2026** | **3rd Prize / 85+ teams** — Sustainenergy Hackathon, Bengaluru |
+| Result | Event | Project / Details |
+|:--|:--|:--|
+| **1st Place** | **IBM Qiskit Fall Fest 2026** | **QUANTA** — Hybrid QAOA + CP-SAT university timetabling |
+| **1st Place** | **VTU Internal Smart India Hackathon 2026** | **Group Leader** — Led team to institute-level victory |
+| **Top 7 / 600** | **IIM Bangalore Hackathon** | **Evidentia** — Zero-PII digital evidence vault on Polygon |
+| **Top 100 / 11,000+** | **Faraway — Japan University Challenge** | **Parakh** — Multi-service AI assessment infrastructure |
+| **2nd Runner-up** | **Sleepless Saga 3.0 — IIT Dharwad** | End-to-end prototype built under 24h sprint |
+| **3rd Prize / 85+** | **Haritha Urjaneyam 2026 (Sustainenergy)** | National sustainability engineering build, SMVT Bengaluru |
+
+<details>
+<summary><b>National Qualifiers &amp; Certifications</b></summary>
+<br>
+
+- **Hackathon Qualifiers &amp; Finalists:** Smart India Hackathon 2025, NITS Hacks, HackHills (NIT Hamirpur), VTU Techfest, SDM Nightout Coding, IIT Delhi x IGDTUW Hack N Solve, IIT Hyderabad Elan &amp; nVision, IIT Madras.
+- **Certifications:** **DGCA Certified Drone Pilot**, Google Developer Skills, OSCG Top Contributor, OSINT-Advance.
+
+</details>
 
 <img src="https://raw.githubusercontent.com/yashkoparde/yashkoparde/main/assets/divider.gif" width="100%" alt=""/>
 
 ### Tech Stack
 
-<p align="center">
-  <img src="https://img.shields.io/badge/TypeScript-111113?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript"/>
-  <img src="https://img.shields.io/badge/Python-111113?style=flat-square&logo=python&logoColor=white" alt="Python"/>
-  <img src="https://img.shields.io/badge/C++-111113?style=flat-square&logo=cplusplus&logoColor=white" alt="C++"/>
-  <img src="https://img.shields.io/badge/Next.js-111113?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js"/>
-  <img src="https://img.shields.io/badge/React-111113?style=flat-square&logo=react&logoColor=white" alt="React"/>
-  <img src="https://img.shields.io/badge/Node.js-111113?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js"/>
-  <img src="https://img.shields.io/badge/FastAPI-111113?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI"/>
-  <img src="https://img.shields.io/badge/PostgreSQL-111113?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL"/>
-  <img src="https://img.shields.io/badge/Supabase-111113?style=flat-square&logo=supabase&logoColor=white" alt="Supabase"/>
-  <img src="https://img.shields.io/badge/MongoDB-111113?style=flat-square&logo=mongodb&logoColor=white" alt="MongoDB"/>
-  <img src="https://img.shields.io/badge/Qiskit-111113?style=flat-square&logo=qiskit&logoColor=white" alt="Qiskit"/>
-  <img src="https://img.shields.io/badge/TensorFlow-111113?style=flat-square&logo=tensorflow&logoColor=white" alt="TensorFlow"/>
-  <img src="https://img.shields.io/badge/PyTorch-111113?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch"/>
-  <img src="https://img.shields.io/badge/Polygon-111113?style=flat-square&logo=polygon&logoColor=white" alt="Polygon"/>
-  <img src="https://img.shields.io/badge/Docker-111113?style=flat-square&logo=docker&logoColor=white" alt="Docker"/>
-  <img src="https://img.shields.io/badge/AWS-111113?style=flat-square&logo=amazonaws&logoColor=white" alt="AWS"/>
-  <img src="https://img.shields.io/badge/GCP-111113?style=flat-square&logo=googlecloud&logoColor=white" alt="GCP"/>
-  <img src="https://img.shields.io/badge/Vercel-111113?style=flat-square&logo=vercel&logoColor=white" alt="Vercel"/>
-</p>
+<div align="center">
+
+**Languages &amp; Core**  
+<img src="https://img.shields.io/badge/TypeScript-111113?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript"/>
+<img src="https://img.shields.io/badge/Python-111113?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
+<img src="https://img.shields.io/badge/C++-111113?style=for-the-badge&logo=cplusplus&logoColor=white" alt="C++"/>
+<img src="https://img.shields.io/badge/JavaScript-111113?style=for-the-badge&logo=javascript&logoColor=white" alt="JavaScript"/>
+<img src="https://img.shields.io/badge/Rust-111113?style=for-the-badge&logo=rust&logoColor=white" alt="Rust"/>
+<img src="https://img.shields.io/badge/Go-111113?style=for-the-badge&logo=go&logoColor=white" alt="Go"/>
+<img src="https://img.shields.io/badge/SQL-111113?style=for-the-badge&logo=postgresql&logoColor=white" alt="SQL"/>
+
+**Full-Stack &amp; Databases**  
+<img src="https://img.shields.io/badge/Next.js-111113?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js"/>
+<img src="https://img.shields.io/badge/React-111113?style=for-the-badge&logo=react&logoColor=white" alt="React"/>
+<img src="https://img.shields.io/badge/Node.js-111113?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js"/>
+<img src="https://img.shields.io/badge/Express.js-111113?style=for-the-badge&logo=express&logoColor=white" alt="Express.js"/>
+<img src="https://img.shields.io/badge/FastAPI-111113?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI"/>
+<img src="https://img.shields.io/badge/PostgreSQL-111113?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL"/>
+<img src="https://img.shields.io/badge/Supabase-111113?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase"/>
+<img src="https://img.shields.io/badge/MongoDB-111113?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB"/>
+
+**AI, Quantum, Web3 &amp; Cloud**  
+<img src="https://img.shields.io/badge/Qiskit-111113?style=for-the-badge&logo=qiskit&logoColor=white" alt="Qiskit"/>
+<img src="https://img.shields.io/badge/TensorFlow-111113?style=for-the-badge&logo=tensorflow&logoColor=white" alt="TensorFlow"/>
+<img src="https://img.shields.io/badge/PyTorch-111113?style=for-the-badge&logo=pytorch&logoColor=white" alt="PyTorch"/>
+<img src="https://img.shields.io/badge/Polygon-111113?style=for-the-badge&logo=polygon&logoColor=white" alt="Polygon"/>
+<img src="https://img.shields.io/badge/Solidity-111113?style=for-the-badge&logo=solidity&logoColor=white" alt="Solidity"/>
+<img src="https://img.shields.io/badge/Docker-111113?style=for-the-badge&logo=docker&logoColor=white" alt="Docker"/>
+<img src="https://img.shields.io/badge/AWS-111113?style=for-the-badge&logo=amazonaws&logoColor=white" alt="AWS"/>
+<img src="https://img.shields.io/badge/GCP-111113?style=for-the-badge&logo=googlecloud&logoColor=white" alt="GCP"/>
+<img src="https://img.shields.io/badge/Vercel-111113?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel"/>
+
+</div>
 
 <img src="https://raw.githubusercontent.com/yashkoparde/yashkoparde/main/assets/divider.gif" width="100%" alt=""/>
+
+### GitHub Activity
 
 <table width="100%">
 <tr>
 <td width="46%" valign="top">
 
-### Recently Pushed
+#### Recently Pushed
 
 <!-- recent_pushes starts -->
 
@@ -171,8 +234,9 @@ _Updates automatically every day from my public repos._
   <img alt="Contribution snake" src="https://raw.githubusercontent.com/yashkoparde/yashkoparde/output/github-snake.gif" width="100%">
 </picture>
 
----
+<br>
 
-<p align="center">
-  <sub>Open to Full-Stack, Backend &amp; Applied AI roles · <a href="mailto:yashkoparde2022@gmail.com">yashkoparde2022@gmail.com</a> · <a href="https://yashkoparde.vercel.app">yashkoparde.vercel.app</a></sub>
-</p>
+<div align="center">
+  <img src="https://raw.githubusercontent.com/yashkoparde/yashkoparde/main/assets/footer.gif" width="100%" alt="Belagavi, remote-ready, let's build"/>
+  <p><b>Open to Full-Stack, Backend &amp; Applied AI roles — <a href="mailto:yashkoparde2022@gmail.com?subject=Role%20for%20Yash%20Koparde">yashkoparde2022@gmail.com</a> · <a href="https://yashkoparde.vercel.app">yashkoparde.vercel.app</a></b></p>
+</div>
