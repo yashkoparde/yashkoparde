@@ -1,260 +1,374 @@
-"""Generate monochrome architectural dark and light SVG assets for yashkoparde's profile README."""
+"""Generate crisp monochrome animated GIF assets using Pillow, NumPy, and FFmpeg."""
 
+import math
+import shutil
+import subprocess
+import tempfile
 from pathlib import Path
 
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
+FONTS_DIR = Path(r"C:\Windows\Fonts")
 
-THEMES = {
-    "dark": {
-        "bg": "#09090b",
-        "surface": "#111114",
-        "surface_alt": "#18181b",
-        "border": "#27272a",
-        "border_strong": "#3f3f46",
-        "text": "#fafafa",
-        "text_sec": "#a1a1aa",
-        "text_dim": "#71717a",
-        "accent": "#e4e4e7",
-        "grid": "#ffffff",
-        "grid_op": "0.04",
-        "beam": "#ffffff",
-    },
-    "light": {
-        "bg": "#ffffff",
-        "surface": "#fafafa",
-        "surface_alt": "#f4f4f5",
-        "border": "#e4e4e7",
-        "border_strong": "#d4d4d8",
-        "text": "#09090b",
-        "text_sec": "#52525b",
-        "text_dim": "#71717a",
-        "accent": "#18181b",
-        "grid": "#000000",
-        "grid_op": "0.045",
-        "beam": "#09090b",
-    },
-}
-
-FONT_SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif"
-FONT_MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace"
+FONT_BOLD = str(FONTS_DIR / "segoeuib.ttf")
+FONT_REG = str(FONTS_DIR / "segoeui.ttf")
+FONT_MONO = str(FONTS_DIR / "CascadiaMono.ttf")
 
 
-def make_hero(t: dict) -> str:
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="276" viewBox="0 0 1200 276" role="img" aria-label="Yash Koparde. Full-Stack, AI Systems, Quantum and Web3 Engineer.">
-<style>
-.pulse{{animation:p 2s ease-in-out infinite}}
-@keyframes p{{0%,100%{{opacity:1}}50%{{opacity:.25}}}}
-.spin{{transform-origin:1030px 138px;animation:r 28s linear infinite}}
-.spin2{{transform-origin:1030px 138px;animation:r2 18s linear infinite}}
-@keyframes r{{to{{transform:rotate(360deg)}}}}
-@keyframes r2{{to{{transform:rotate(-360deg)}}}}
-.scan{{animation:s 6s linear infinite}}
-@keyframes s{{0%{{transform:translateX(-260px)}}100%{{transform:translateX(1200px)}}}}
-@media (prefers-reduced-motion:reduce){{.pulse,.spin,.spin2,.scan{{animation:none}}}}
-</style>
-<defs>
-<pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
-  <path d="M36 0H0V36" fill="none" stroke="{t['grid']}" stroke-opacity="{t['grid_op']}"/>
-</pattern>
-<linearGradient id="beam" x1="0" x2="1">
-  <stop offset="0" stop-color="{t['beam']}" stop-opacity="0"/>
-  <stop offset=".5" stop-color="{t['beam']}" stop-opacity="0.045"/>
-  <stop offset="1" stop-color="{t['beam']}" stop-opacity="0"/>
-</linearGradient>
-<clipPath id="clip"><rect width="1200" height="276" rx="14"/></clipPath>
-</defs>
-<g clip-path="url(#clip)">
-  <rect width="1200" height="276" fill="{t['bg']}"/>
-  <rect width="1200" height="276" fill="url(#grid)"/>
-  <rect class="scan" y="0" width="260" height="276" fill="url(#beam)"/>
-  <!-- Architectural wireframe rings on right -->
-  <g opacity="0.55">
-    <circle cx="1030" cy="138" r="88" fill="none" stroke="{t['border_strong']}" stroke-width="1"/>
-    <circle class="spin" cx="1030" cy="138" r="70" fill="none" stroke="{t['text_dim']}" stroke-width="1" stroke-dasharray="6 8"/>
-    <circle class="spin2" cx="1030" cy="138" r="46" fill="none" stroke="{t['text_sec']}" stroke-width="1" stroke-dasharray="3 6"/>
-    <circle cx="1030" cy="138" r="18" fill="none" stroke="{t['accent']}" stroke-width="1.2"/>
-    <line x1="922" y1="138" x2="1138" y2="138" stroke="{t['border']}" stroke-width="1"/>
-    <line x1="1030" y1="30" x2="1030" y2="246" stroke="{t['border']}" stroke-width="1"/>
-    <circle cx="1030" cy="138" r="3.5" fill="{t['text']}"/>
-  </g>
-</g>
-<rect x="0.5" y="0.5" width="1199" height="275" rx="14" fill="none" stroke="{t['border']}"/>
-<!-- Corner registration marks -->
-<path d="M22 34V22H34 M1166 22H1178V34 M22 242V254H34 M1166 254H1178V242" fill="none" stroke="{t['border_strong']}" stroke-width="1.5"/>
-
-<rect x="56" y="42" width="214" height="28" rx="4" fill="{t['surface_alt']}" stroke="{t['border_strong']}"/>
-<circle class="pulse" cx="73" cy="56" r="4" fill="{t['text']}"/>
-<text x="86" y="60" font-family="{FONT_MONO}" font-size="11.5" font-weight="600" fill="{t['text']}" letter-spacing="1.4">OPEN TO WORK · REMOTE</text>
-
-<text x="56" y="138" font-family="{FONT_SANS}" font-size="64" font-weight="800" fill="{t['text']}" letter-spacing="-1.8">Yash Koparde</text>
-<text x="58" y="178" font-family="{FONT_SANS}" font-size="21" font-weight="400" fill="{t['text_sec']}">Full-Stack &amp; AI Systems Engineer  /  Quantum Computing  /  Web3</text>
-
-<line x1="56" y1="210" x2="860" y2="210" stroke="{t['border']}"/>
-<text x="56" y="236" font-family="{FONT_MONO}" font-size="12.5" fill="{t['text_dim']}">BELAGAVI, INDIA (IST)   ·   VTU CSE &apos;28   ·   YASHKOPARDE.VERCEL.APP   ·   YASHKOPARDE2022@GMAIL.COM</text>
-</svg>"""
+def encode_gif(frames_dir: Path, out_path: Path, fps: int) -> None:
+    """Encode PNG sequence to a crisp, palette-optimized animated GIF via FFmpeg."""
+    palette = frames_dir / "palette.png"
+    pattern = str(frames_dir / "frame_%04d.png")
+    subprocess.run(
+        [
+            "ffmpeg", "-y", "-loglevel", "error",
+            "-framerate", str(fps), "-i", pattern,
+            "-vf", "palettegen=max_colors=128:stats_mode=diff",
+            str(palette),
+        ],
+        check=True,
+    )
+    subprocess.run(
+        [
+            "ffmpeg", "-y", "-loglevel", "error",
+            "-framerate", str(fps), "-i", pattern, "-i", str(palette),
+            "-lavfi", "paletteuse=dither=bayer:bayer_scale=3",
+            str(out_path),
+        ],
+        check=True,
+    )
 
 
-def make_dossier(t: dict) -> str:
-    rows = [
-        ("ROLE", "Full-Stack &amp; AI Systems"),
-        ("WORK", "Axlero Solutions (500+ users)"),
-        ("LEAD", "INVICTUS Pres. · GDGoC Tech Lead"),
-        ("EDU", "B.E. CSE @ VTU · CGPA 8.4/10"),
-        ("STACK", "TS · Python · C++ · Next.js · Node"),
-        ("DATA", "PostgreSQL · Supabase · MongoDB"),
-        ("AI / Q", "TensorFlow · MediaPipe · Qiskit"),
-        ("WEB3", "Polygon · Smart Contracts · SHA256"),
-        ("INFRA", "Docker · Actions · AWS · GCP"),
-        ("CERT", "DGCA Certified Drone Pilot"),
+def icosahedron_geometry():
+    """Return vertices and edges of a subdivided geodesic/icosahedron wireframe."""
+    phi = (1.0 + math.sqrt(5.0)) / 2.0
+    raw_verts = [
+        (-1, phi, 0), (1, phi, 0), (-1, -phi, 0), (1, -phi, 0),
+        (0, -1, phi), (0, 1, phi), (0, -1, -phi), (0, 1, -phi),
+        (phi, 0, -1), (phi, 0, 1), (-phi, 0, -1), (-phi, 0, 1),
     ]
-    rows_svg = []
-    y = 84
-    for k, v in rows:
-        rows_svg.append(
-            f'<text x="24" y="{y}" font-family="{FONT_MONO}" font-size="11.5" fill="{t["text_dim"]}" letter-spacing="0.8">{k}</text>'
-            f'<text x="128" y="{y}" font-family="{FONT_MONO}" font-size="12" fill="{t["text"]}">{v}</text>'
-            f'<line x1="24" y1="{y + 10}" x2="516" y2="{y + 10}" stroke="{t["border"]}" stroke-opacity="0.6"/>'
-        )
-        y += 28
-    rows_str = "".join(rows_svg)
+    verts = []
+    for x, y, z in raw_verts:
+        n = math.sqrt(x * x + y * y + z * z)
+        verts.append((x / n, y / n, z / n))
+    verts = np.array(verts, dtype=float)
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="540" height="390" viewBox="0 0 540 390" role="img" aria-label="Engineering dossier for Yash Koparde">
-<rect x="0.5" y="0.5" width="539" height="389" rx="12" fill="{t['surface']}" stroke="{t['border']}"/>
-<rect x="0.5" y="0.5" width="539" height="40" rx="12" fill="{t['surface_alt']}"/>
-<rect x="0.5" y="28" width="539" height="12" fill="{t['surface_alt']}"/>
-<line x1="0.5" y1="40.5" x2="539.5" y2="40.5" stroke="{t['border']}"/>
-<text x="24" y="25" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" fill="{t['text']}" letter-spacing="1.2">SPEC // YASH.KOPARDE</text>
-<text x="516" y="25" text-anchor="end" font-family="{FONT_MONO}" font-size="11" fill="{t['text_dim']}">v2026.12</text>
-{rows_str}
-<text x="24" y="370" font-family="{FONT_MONO}" font-size="11" fill="{t['text_dim']}">STATUS: SHIPPING FULL-STACK, AI &amp; QUANTUM SYSTEMS</text>
-</svg>"""
+    edges = set()
+    for i in range(len(verts)):
+        for j in range(i + 1, len(verts)):
+            d = np.linalg.norm(verts[i] - verts[j])
+            if d < 1.15:
+                edges.add((i, j))
+
+    # Add inner dual-like connecting rings by subdividing midpoints on faces
+    faces = []
+    edge_list = list(edges)
+    adj = {i: set() for i in range(len(verts))}
+    for a, b in edge_list:
+        adj[a].add(b)
+        adj[b].add(a)
+    for i in range(len(verts)):
+        for j in adj[i]:
+            if j <= i:
+                continue
+            for k in adj[i].intersection(adj[j]):
+                if k > j:
+                    faces.append((i, j, k))
+
+    sub_verts = list(verts)
+    midpoint_cache = {}
+
+    def get_mid(a, b):
+        key = (min(a, b), max(a, b))
+        if key in midpoint_cache:
+            return midpoint_cache[key]
+        m = (sub_verts[a] + sub_verts[b]) / 2.0
+        m = m / np.linalg.norm(m)
+        idx = len(sub_verts)
+        sub_verts.append(m)
+        midpoint_cache[key] = idx
+        return idx
+
+    sub_edges = set()
+    for a, b, c in faces:
+        ab = get_mid(a, b)
+        bc = get_mid(b, c)
+        ca = get_mid(c, a)
+        for u, v in [(a, ab), (ab, b), (b, bc), (bc, c), (c, ca), (ca, a), (ab, bc), (bc, ca), (ca, ab)]:
+            sub_edges.add((min(u, v), max(u, v)))
+
+    return np.array(sub_verts, dtype=float), sorted(sub_edges)
 
 
-def make_metrics(t: dict) -> str:
-    items = [
-        ("01", "1ST PLACE", "IBM Qiskit Fall Fest '26", "QUANTA (up to 500 courses)"),
-        ("02", "WINNER", "VTU Internal SIH 2026", "Group Leader · SIH '25 Qual."),
-        ("03", "TOP 7 / 600", "IIM Bangalore Hackathon", "Evidentia · Top 100/11K+ Faraway"),
-        ("04", "500+ USERS", "Axlero Production Apps", "-20% load · 8-dev team lead"),
+def build_hero_gif(preview_out: Path | None = None) -> None:
+    W, H = 1200, 300
+    FPS = 25
+    N_FRAMES = 100  # 4.0s exact 360-deg rotation loop
+
+    verts, edges = icosahedron_geometry()
+    f_title = ImageFont.truetype(FONT_BOLD, 66)
+    f_sub = ImageFont.truetype(FONT_REG, 22)
+    f_mono = ImageFont.truetype(FONT_MONO, 14)
+    f_badge = ImageFont.truetype(FONT_MONO, 13)
+
+    # Pre-render static background + grid + typography layer at 2x then downsample for crisp AA
+    SS = 2
+    base = Image.new("RGB", (W * SS, H * SS), (9, 9, 11))
+    d = ImageDraw.Draw(base)
+    for gx in range(0, W * SS, 72):
+        d.line([(gx, 0), (gx, H * SS)], fill=(22, 22, 26), width=1)
+    for gy in range(0, H * SS, 72):
+        d.line([(0, gy), (W * SS, gy)], fill=(22, 22, 26), width=1)
+
+    d.rounded_rectangle([1, 1, W * SS - 2, H * SS - 2], radius=28, outline=(39, 39, 42), width=2)
+    # Corner registration ticks
+    m = 44
+    tlen = 22
+    for cx, cy, sx, sy in [(m, m, 1, 1), (W * SS - m, m, -1, 1), (m, H * SS - m, 1, -1), (W * SS - m, H * SS - m, -1, -1)]:
+        d.line([(cx, cy + sy * tlen), (cx, cy), (cx + sx * tlen, cy)], fill=(82, 82, 91), width=2)
+
+    base = base.resize((W, H), Image.Resampling.LANCZOS)
+    d = ImageDraw.Draw(base)
+
+    # Typography
+    d.rounded_rectangle([58, 42, 294, 72], radius=6, fill=(24, 24, 27), outline=(63, 63, 70), width=1)
+    d.text((88, 49), "AVAILABLE FOR ROLES", font=f_badge, fill=(228, 228, 231))
+    d.text((56, 94), "Yash Koparde", font=f_title, fill=(250, 250, 250))
+    d.text((58, 186), "Full-Stack  ·  AI Systems  ·  Quantum & Web3", font=f_sub, fill=(161, 161, 170))
+    d.line([(58, 226), (720, 226)], fill=(39, 39, 42), width=1)
+    d.text((58, 244), "Belagavi, India   ·   VTU CSE '28   ·   yashkoparde.vercel.app", font=f_mono, fill=(113, 113, 122))
+
+    cx, cy = 995.0, 150.0
+    radius = 104.0
+
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+        for i in range(N_FRAMES):
+            frame = base.copy()
+            draw = ImageDraw.Draw(frame)
+
+            # Blinking status dot & terminal cursor
+            phase = i / N_FRAMES
+            dot_bright = int(110 + 145 * (0.5 + 0.5 * math.sin(phase * 4 * math.pi)))
+            draw.ellipse([70, 52, 79, 61], fill=(dot_bright, dot_bright, dot_bright))
+            if (i // 12) % 2 == 0:
+                draw.rectangle([588, 245, 597, 261], fill=(212, 212, 216))
+
+            # Rotate 3D geodesic sphere smoothly
+            ay = phase * 2.0 * math.pi
+            ax = 0.42 + 0.18 * math.sin(phase * 2.0 * math.pi)
+            ry = np.array([[math.cos(ay), 0, math.sin(ay)], [0, 1, 0], [-math.sin(ay), 0, math.cos(ay)]])
+            rx = np.array([[1, 0, 0], [0, math.cos(ax), -math.sin(ax)], [0, math.sin(ax), math.cos(ax)]])
+            rot = verts @ ry.T @ rx.T
+
+            # Depth-sorted wireframe edges
+            projected = []
+            for vx, vy, vz in rot:
+                persp = 3.2 / (3.2 - vz)
+                px = cx + vx * radius * persp
+                py = cy + vy * radius * persp
+                projected.append((px, py, vz))
+
+            edge_depths = []
+            for a, b in edges:
+                z_mid = 0.5 * (projected[a][2] + projected[b][2])
+                edge_depths.append((z_mid, a, b))
+            edge_depths.sort(key=lambda item: item[0])
+
+            for z_mid, a, b in edge_depths:
+                # Map depth [-1, 1] -> monochrome brightness [36, 235]
+                t = max(0.0, min(1.0, (z_mid + 1.0) * 0.5))
+                lum = int(34 + (t ** 1.45) * 206)
+                draw.line(
+                    [(projected[a][0], projected[a][1]), (projected[b][0], projected[b][1])],
+                    fill=(lum, lum, min(255, lum + 4)),
+                    width=2 if t > 0.68 else 1,
+                )
+
+            # Front vertices highlights
+            for px, py, vz in projected:
+                if vz > 0.25:
+                    lum = int(120 + vz * 130)
+                    draw.ellipse([px - 2, py - 2, px + 2, py + 2], fill=(lum, lum, lum))
+
+            out_png = tmp_dir / f"frame_{i:04d}.png"
+            frame.save(out_png)
+            if i == 12 and preview_out is not None:
+                frame.save(preview_out)
+
+        encode_gif(tmp_dir, ASSETS / "hero.gif", FPS)
+
+
+def build_terminal_gif(preview_out: Path | None = None) -> None:
+    W, H = 580, 356
+    FPS = 12
+
+    f_hdr = ImageFont.truetype(FONT_MONO, 12)
+    f_term = ImageFont.truetype(FONT_MONO, 13.5)
+
+    base = Image.new("RGB", (W, H), (9, 9, 11))
+    d = ImageDraw.Draw(base)
+    d.rounded_rectangle([0, 0, W - 1, H - 1], radius=12, fill=(9, 9, 11), outline=(39, 39, 42), width=1)
+    d.rounded_rectangle([1, 1, W - 2, 36], radius=11, fill=(24, 24, 27))
+    d.rectangle([1, 20, W - 2, 36], fill=(24, 24, 27))
+    d.line([(1, 36), (W - 2, 36)], fill=(39, 39, 42), width=1)
+    for idx, shade in enumerate([(82, 82, 91), (63, 63, 70), (48, 48, 54)]):
+        bx = 18 + idx * 18
+        d.ellipse([bx, 13, bx + 10, 23], fill=shade)
+    d.text((225, 11), "yash@belagavi ~ zsh", font=f_hdr, fill=(161, 161, 170))
+
+    script = [
+        ("cmd", "$ whoami"),
+        ("out", "Yash Koparde  ·  B.E. CSE '28 @ VTU (8.4/10)"),
+        ("cmd", "$ cat work.log"),
+        ("out", "Axlero Solutions    | Web Dev Intern (500+ users, -20% load)"),
+        ("out", "Berlin Remote Team  | Led 8 devs, shipped 5+ web apps"),
+        ("out", "INVICTUS & GDGoC    | Club President & Tech Lead (+40% eng.)"),
+        ("cmd", "$ cat awards.txt"),
+        ("out", "1st Place  IBM Qiskit Fall Fest '26  (QUANTA)"),
+        ("out", "1st Place  VTU Internal SIH 2026     (Group Leader)"),
+        ("out", "Top 7/600  IIM Bangalore             (Evidentia)"),
+        ("out", "Top 100    Faraway Japan · 11K+      (Parakh)"),
+        ("cmd", "$ ./status --open-to-work"),
+        ("out", "ready: Full-Stack, Backend & Applied AI roles."),
     ]
-    cards = []
-    w = 285
-    gap = 20
-    for i, (num, big, title, sub) in enumerate(items):
-        x = i * (w + gap)
-        cards.append(
-            f'<rect x="{x + 0.5}" y="0.5" width="{w - 1}" height="119" rx="10" fill="{t["surface"]}" stroke="{t["border"]}"/>'
-            f'<text x="{x + 20}" y="28" font-family="{FONT_MONO}" font-size="11" fill="{t["text_dim"]}">{num} //</text>'
-            f'<text x="{x + 20}" y="62" font-family="{FONT_SANS}" font-size="26" font-weight="800" fill="{t["text"]}" letter-spacing="-0.5">{big}</text>'
-            f'<text x="{x + 20}" y="86" font-family="{FONT_SANS}" font-size="12.5" font-weight="600" fill="{t["text_sec"]}">{title}</text>'
-            f'<text x="{x + 20}" y="104" font-family="{FONT_MONO}" font-size="10.5" fill="{t["text_dim"]}">{sub}</text>'
-        )
-    cards_str = "".join(cards)
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="120" viewBox="0 0 1200 120" role="img" aria-label="Key achievements: 1st Place IBM Qiskit Fall Fest 2026, VTU SIH 2026 Winner, Top 7 of 600 at IIM Bangalore, 500+ users in production.">
-{cards_str}
-</svg>"""
+
+    # Build keyframe timeline
+    timeline = []  # list of (lines_shown, cursor_line_idx, cursor_x_chars)
+    shown = []
+    for kind, text in script:
+        if kind == "cmd":
+            for c in range(1, len(text) + 1):
+                cur = shown + [("cmd", text[:c])]
+                timeline.append((cur, len(cur) - 1, c))
+            for _ in range(3):
+                timeline.append((shown + [("cmd", text)], len(shown), len(text)))
+            shown = shown + [("cmd", text)]
+        else:
+            shown = shown + [("out", text)]
+            timeline.append((list(shown), -1, 0))
+            timeline.append((list(shown), -1, 0))
+
+    # Hold final state with blinking prompt cursor
+    for _ in range(30):
+        timeline.append((list(shown) + [("cmd", "$ ")], len(shown), 2))
+
+    char_w = 8.12
+    line_h = 21
+
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+        for i, (lines, cur_idx, cur_chars) in enumerate(timeline):
+            frame = base.copy()
+            draw = ImageDraw.Draw(frame)
+            y0 = 52
+            for li, (kind, txt) in enumerate(lines):
+                y = y0 + li * line_h
+                if kind == "cmd":
+                    draw.text((22, y), txt[:2], font=f_term, fill=(113, 113, 122))
+                    draw.text((22 + int(2 * char_w), y), txt[2:], font=f_term, fill=(250, 250, 250))
+                else:
+                    draw.text((22, y), txt, font=f_term, fill=(161, 161, 170))
+
+                if li == cur_idx and (i % 6 < 4):
+                    cx = 22 + int(cur_chars * char_w) + 2
+                    draw.rectangle([cx, y + 1, cx + 8, y + 15], fill=(244, 244, 245))
+
+            if cur_idx == -1 and len(lines) > 0 and (i % 6 < 4):
+                ly = y0 + (len(lines) - 1) * line_h
+                lx = 22 + int(len(lines[-1][1]) * char_w) + 4
+                draw.rectangle([lx, ly + 1, lx + 8, ly + 15], fill=(161, 161, 170))
+
+            out_png = tmp_dir / f"frame_{i:04d}.png"
+            frame.save(out_png)
+            if i == len(timeline) - 1 and preview_out is not None:
+                frame.save(preview_out)
+
+        encode_gif(tmp_dir, ASSETS / "terminal.gif", FPS)
 
 
-def make_blueprint(t: dict) -> str:
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="250" viewBox="0 0 1200 250" role="img" aria-label="Systems blueprint: Client UI to API Gateway to Compute Engines (AI/ML, Quantum QAOA, Polygon Web3) to Data and CI/CD.">
-<style>
-.flow{{stroke-dasharray:5 6;animation:dash 1.2s linear infinite}}
-@keyframes dash{{to{{stroke-dashoffset:-22}}}}
-@media (prefers-reduced-motion:reduce){{.flow{{animation:none}}}}
-</style>
-<defs>
-<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-  <path d="M0,0 L10,5 L0,10 z" fill="{t['text_sec']}"/>
-</marker>
-</defs>
-<rect x="0.5" y="0.5" width="1199" height="249" rx="12" fill="{t['bg']}" stroke="{t['border']}"/>
-<text x="28" y="32" font-family="{FONT_MONO}" font-size="11.5" fill="{t['text_dim']}" letter-spacing="1.2">SYSTEM ARCHITECTURE BLUEPRINT  //  MONOCHROME PIPELINE</text>
+def build_divider_gif() -> None:
+    W, H = 1200, 10
+    FPS = 25
+    N_FRAMES = 60
 
-<!-- Stage 1 -->
-<rect x="28" y="64" width="210" height="114" rx="10" fill="{t['surface']}" stroke="{t['border']}"/>
-<text x="46" y="90" font-family="{FONT_MONO}" font-size="10.5" fill="{t['text_dim']}">01 · INTERFACE</text>
-<text x="46" y="118" font-family="{FONT_SANS}" font-size="18" font-weight="700" fill="{t['text']}">Client Layer</text>
-<text x="46" y="142" font-family="{FONT_MONO}" font-size="11.5" fill="{t['text_sec']}">Next.js · React · TS</text>
-<text x="46" y="160" font-family="{FONT_MONO}" font-size="11.5" fill="{t['text_dim']}">Dashboards · SSR · UX</text>
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+        xs = np.arange(W, dtype=float)
+        for i in range(N_FRAMES):
+            center = -120.0 + (i / N_FRAMES) * (W + 240.0)
+            dist = np.abs(xs - center)
+            glow = np.exp(-((dist / 75.0) ** 2))
+            line_lum = (38 + glow * 195).astype(np.uint8)
 
-<!-- Stage 2 -->
-<rect x="282" y="64" width="220" height="114" rx="10" fill="{t['surface']}" stroke="{t['border_strong']}"/>
-<text x="300" y="90" font-family="{FONT_MONO}" font-size="10.5" fill="{t['text_dim']}">02 · TRANSPORT</text>
-<text x="300" y="118" font-family="{FONT_SANS}" font-size="18" font-weight="700" fill="{t['text']}">API &amp; Real-Time</text>
-<text x="300" y="142" font-family="{FONT_MONO}" font-size="11.5" fill="{t['text_sec']}">Node · Express · FastAPI</text>
-<text x="300" y="160" font-family="{FONT_MONO}" font-size="11.5" fill="{t['text_dim']}">REST · WebSockets · Auth</text>
+            arr = np.zeros((H, W, 3), dtype=np.uint8)
+            arr[:, :, :] = 12
+            arr[4:6, :, 0] = line_lum
+            arr[4:6, :, 1] = line_lum
+            arr[4:6, :, 2] = line_lum
+            Image.fromarray(arr, mode="RGB").save(tmp_dir / f"frame_{i:04d}.png")
 
-<!-- Stage 3 -->
-<rect x="546" y="54" width="376" height="134" rx="10" fill="{t['surface_alt']}" stroke="{t['border_strong']}" stroke-dasharray="4 4"/>
-<text x="564" y="78" font-family="{FONT_MONO}" font-size="10.5" fill="{t['text_dim']}">03 · DOMAIN ENGINES</text>
-<rect x="564" y="92" width="106" height="78" rx="8" fill="{t['bg']}" stroke="{t['border']}"/>
-<text x="617" y="124" text-anchor="middle" font-family="{FONT_MONO}" font-size="12.5" font-weight="700" fill="{t['text']}">AI / ML</text>
-<text x="617" y="144" text-anchor="middle" font-family="{FONT_SANS}" font-size="10.5" fill="{t['text_sec']}">TF · MediaPipe</text>
-
-<rect x="681" y="92" width="106" height="78" rx="8" fill="{t['bg']}" stroke="{t['border']}"/>
-<text x="734" y="124" text-anchor="middle" font-family="{FONT_MONO}" font-size="12.5" font-weight="700" fill="{t['text']}">QUANTUM</text>
-<text x="734" y="144" text-anchor="middle" font-family="{FONT_SANS}" font-size="10.5" fill="{t['text_sec']}">Qiskit · QAOA</text>
-
-<rect x="798" y="92" width="106" height="78" rx="8" fill="{t['bg']}" stroke="{t['border']}"/>
-<text x="851" y="124" text-anchor="middle" font-family="{FONT_MONO}" font-size="12.5" font-weight="700" fill="{t['text']}">WEB3</text>
-<text x="851" y="144" text-anchor="middle" font-family="{FONT_SANS}" font-size="10.5" fill="{t['text_sec']}">Polygon · SHA256</text>
-
-<!-- Stage 4 -->
-<rect x="966" y="64" width="206" height="114" rx="10" fill="{t['surface']}" stroke="{t['border']}"/>
-<text x="984" y="90" font-family="{FONT_MONO}" font-size="10.5" fill="{t['text_dim']}">04 · PERSISTENCE</text>
-<text x="984" y="118" font-family="{FONT_SANS}" font-size="18" font-weight="700" fill="{t['text']}">Data &amp; Cloud</text>
-<text x="984" y="142" font-family="{FONT_MONO}" font-size="11.5" fill="{t['text_sec']}">Postgres · Supabase</text>
-<text x="984" y="160" font-family="{FONT_MONO}" font-size="11.5" fill="{t['text_dim']}">Docker · Vercel · AWS</text>
-
-<!-- Flow arrows -->
-<line class="flow" x1="238" y1="121" x2="280" y2="121" stroke="{t['text_sec']}" stroke-width="1.5" marker-end="url(#ah)"/>
-<line class="flow" x1="502" y1="121" x2="544" y2="121" stroke="{t['text_sec']}" stroke-width="1.5" marker-end="url(#ah)"/>
-<line class="flow" x1="922" y1="121" x2="964" y2="121" stroke="{t['text_sec']}" stroke-width="1.5" marker-end="url(#ah)"/>
-
-<line x1="28" y1="208" x2="1172" y2="208" stroke="{t['border']}"/>
-<text x="28" y="230" font-family="{FONT_MONO}" font-size="11" fill="{t['text_dim']}">VERIFIED IN PRODUCTION: 500+ ACTIVE USERS  ·  -20% LOAD TIME  ·  500-COURSE CLASH-FREE QAOA SCHEDULER  ·  OFF-CHAIN PII + ON-CHAIN HASHING</text>
-</svg>"""
+        encode_gif(tmp_dir, ASSETS / "divider.gif", FPS)
 
 
-def make_rule(t: dict) -> str:
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="16" viewBox="0 0 1200 16" role="img" aria-label="">
-<style>
-.glint{{animation:g 4.5s ease-in-out infinite}}
-@keyframes g{{0%{{transform:translateX(-180px)}}100%{{transform:translateX(1200px)}}}}
-@media (prefers-reduced-motion:reduce){{.glint{{animation:none}}}}
-</style>
-<defs>
-<linearGradient id="pulse" x1="0" x2="1">
-  <stop offset="0" stop-color="{t['accent']}" stop-opacity="0"/>
-  <stop offset=".5" stop-color="{t['accent']}" stop-opacity="0.85"/>
-  <stop offset="1" stop-color="{t['accent']}" stop-opacity="0"/>
-</linearGradient>
-<clipPath id="rclip"><rect x="0" y="7" width="1200" height="2"/></clipPath>
-</defs>
-<line x1="0" y1="8" x2="1200" y2="8" stroke="{t['border']}" stroke-width="1"/>
-<g clip-path="url(#rclip)">
-  <rect class="glint" x="0" y="6" width="180" height="4" fill="url(#pulse)"/>
-</g>
-</svg>"""
+def build_wave_gif(preview_out: Path | None = None) -> None:
+    """Render a sleek 3D perspective monochrome dot-matrix wave ribbon."""
+    W, H = 1200, 120
+    FPS = 25
+    N_FRAMES = 75  # 3.0s exact loop
+
+    nx, nz = 58, 12
+    xs = np.linspace(-1.45, 1.45, nx)
+    zs = np.linspace(0.6, 2.8, nz)
+    X, Z = np.meshgrid(xs, zs)
+
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+        for i in range(N_FRAMES):
+            phase = (i / N_FRAMES) * 2.0 * math.pi
+            frame = Image.new("RGB", (W, H), (9, 9, 11))
+            draw = ImageDraw.Draw(frame)
+            draw.rounded_rectangle([0, 0, W - 1, H - 1], radius=12, outline=(39, 39, 42), width=1)
+
+            Y = 0.22 * np.sin(X * 3.1 - phase) + 0.14 * np.cos(Z * 2.6 + phase)
+            # Project far to near
+            for zi in range(nz - 1, -1, -1):
+                z_val = Z[zi, 0]
+                depth_t = 1.0 - (z_val - 0.6) / 2.2
+                lum = int(42 + (depth_t ** 1.3) * 195)
+                r = 2.4 if depth_t > 0.65 else 1.6
+                for xi in range(nx):
+                    px = W * 0.5 + (X[zi, xi] / z_val) * 680.0
+                    py = 42.0 + ((0.38 - Y[zi, xi]) / z_val) * 115.0
+                    if 16 <= px <= W - 16 and 10 <= py <= H - 10:
+                        draw.ellipse([px - r, py - r, px + r, py + r], fill=(lum, lum, min(255, lum + 3)))
+
+            out_png = tmp_dir / f"frame_{i:04d}.png"
+            frame.save(out_png)
+            if i == 0 and preview_out is not None:
+                frame.save(preview_out)
+
+        encode_gif(tmp_dir, ASSETS / "wave.gif", FPS)
 
 
 def main() -> None:
     ASSETS.mkdir(parents=True, exist_ok=True)
-    for old in ASSETS.glob("*.svg"):
-        old.unlink()
+    for old in ASSETS.glob("*"):
+        if old.is_file():
+            old.unlink()
 
-    builders = {
-        "hero": make_hero,
-        "dossier": make_dossier,
-        "metrics": make_metrics,
-        "blueprint": make_blueprint,
-        "rule": make_rule,
-    }
-    for name, fn in builders.items():
-        for mode, theme in THEMES.items():
-            (ASSETS / f"{name}-{mode}.svg").write_text(fn(theme), encoding="utf-8")
+    scratch = Path(r"C:\Users\yashk\.gemini\antigravity\brain\cc30d48b-9834-48ac-b73e-ac42977ffb06\scratch")
+    scratch.mkdir(parents=True, exist_ok=True)
 
-    print(f"Generated {len(builders) * 2} monochrome SVGs in {ASSETS}")
+    build_hero_gif(scratch / "hero_preview.png")
+    build_terminal_gif(scratch / "terminal_preview.png")
+    build_wave_gif(scratch / "wave_preview.png")
+    build_divider_gif()
+
+    for f in sorted(ASSETS.glob("*.gif")):
+        print(f"{f.name}: {f.stat().st_size / 1024:.1f} KB")
 
 
 if __name__ == "__main__":
