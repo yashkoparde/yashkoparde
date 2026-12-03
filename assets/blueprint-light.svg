@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="250" viewBox="0 0 1200 250" role="img" aria-label="Systems blueprint: Client UI to API Gateway to Compute Engines (AI/ML, Quantum QAOA, Polygon Web3) to Data and CI/CD.">
+<style>
+.flow{stroke-dasharray:5 6;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-22}}
+@media (prefers-reduced-motion:reduce){.flow{animation:none}}
+</style>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+  <path d="M0,0 L10,5 L0,10 z" fill="#52525b"/>
+</marker>
+</defs>
+<rect x="0.5" y="0.5" width="1199" height="249" rx="12" fill="#ffffff" stroke="#e4e4e7"/>
+<text x="28" y="32" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11.5" fill="#71717a" letter-spacing="1.2">SYSTEM ARCHITECTURE BLUEPRINT  //  MONOCHROME PIPELINE</text>
+
+<!-- Stage 1 -->
+<rect x="28" y="64" width="210" height="114" rx="10" fill="#fafafa" stroke="#e4e4e7"/>
+<text x="46" y="90" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10.5" fill="#71717a">01 · INTERFACE</text>
+<text x="46" y="118" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" font-weight="700" fill="#09090b">Client Layer</text>
+<text x="46" y="142" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11.5" fill="#52525b">Next.js · React · TS</text>
+<text x="46" y="160" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11.5" fill="#71717a">Dashboards · SSR · UX</text>
+
+<!-- Stage 2 -->
+<rect x="282" y="64" width="220" height="114" rx="10" fill="#fafafa" stroke="#d4d4d8"/>
+<text x="300" y="90" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10.5" fill="#71717a">02 · TRANSPORT</text>
+<text x="300" y="118" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" font-weight="700" fill="#09090b">API &amp; Real-Time</text>
+<text x="300" y="142" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11.5" fill="#52525b">Node · Express · FastAPI</text>
+<text x="300" y="160" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11.5" fill="#71717a">REST · WebSockets · Auth</text>
+
+<!-- Stage 3 -->
+<rect x="546" y="54" width="376" height="134" rx="10" fill="#f4f4f5" stroke="#d4d4d8" stroke-dasharray="4 4"/>
+<text x="564" y="78" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10.5" fill="#71717a">03 · DOMAIN ENGINES</text>
+<rect x="564" y="92" width="106" height="78" rx="8" fill="#ffffff" stroke="#e4e4e7"/>
+<text x="617" y="124" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12.5" font-weight="700" fill="#09090b">AI / ML</text>
+<text x="617" y="144" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#52525b">TF · MediaPipe</text>
+
+<rect x="681" y="92" width="106" height="78" rx="8" fill="#ffffff" stroke="#e4e4e7"/>
+<text x="734" y="124" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12.5" font-weight="700" fill="#09090b">QUANTUM</text>
+<text x="734" y="144" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#52525b">Qiskit · QAOA</text>
+
+<rect x="798" y="92" width="106" height="78" rx="8" fill="#ffffff" stroke="#e4e4e7"/>
+<text x="851" y="124" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12.5" font-weight="700" fill="#09090b">WEB3</text>
+<text x="851" y="144" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#52525b">Polygon · SHA256</text>
+
+<!-- Stage 4 -->
+<rect x="966" y="64" width="206" height="114" rx="10" fill="#fafafa" stroke="#e4e4e7"/>
+<text x="984" y="90" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10.5" fill="#71717a">04 · PERSISTENCE</text>
+<text x="984" y="118" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" font-weight="700" fill="#09090b">Data &amp; Cloud</text>
+<text x="984" y="142" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11.5" fill="#52525b">Postgres · Supabase</text>
+<text x="984" y="160" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11.5" fill="#71717a">Docker · Vercel · AWS</text>
+
+<!-- Flow arrows -->
+<line class="flow" x1="238" y1="121" x2="280" y2="121" stroke="#52525b" stroke-width="1.5" marker-end="url(#ah)"/>
+<line class="flow" x1="502" y1="121" x2="544" y2="121" stroke="#52525b" stroke-width="1.5" marker-end="url(#ah)"/>
+<line class="flow" x1="922" y1="121" x2="964" y2="121" stroke="#52525b" stroke-width="1.5" marker-end="url(#ah)"/>
+
+<line x1="28" y1="208" x2="1172" y2="208" stroke="#e4e4e7"/>
+<text x="28" y="230" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#71717a">VERIFIED IN PRODUCTION: 500+ ACTIVE USERS  ·  -20% LOAD TIME  ·  500-COURSE CLASH-FREE QAOA SCHEDULER  ·  OFF-CHAIN PII + ON-CHAIN HASHING</text>
+</svg>
